@@ -15,6 +15,10 @@ Nothing here names a deployment: a specific cluster's design nodes belong in the
 
 `specs/spec-teleport-v0.md` — the requirements, the corpus (scope, rejected candidates, source register) and the prior-art survey.
 
+## Requires
+
+tap v0.6.4 or later (`requires_tap = ">=0.6.4"`) and identity_core v0.2.0 or later. The schema is one `0001_baseline` generated against v0.6.4; the pre-0.6 migration chain is gone, so an install from before the 0.6 reset is reloaded rather than migrated.
+
 ## Stand it up
 
 From a TAP core checkout:

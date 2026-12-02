@@ -123,7 +123,7 @@ The corpus documents: this section, the tail catalogs, and one domain article pe
 | --- | --- | :---: | --- | --- |
 | req-teleport-vocabulary-1 | Every Type Articled | Implemented | Every registered node type, edge type and the `teleport.plane` dimension has a conforming, field-complete domain article (core's `domain-article-coverage` guard finds nothing). | Checked with `tap.domain_articles.findings_for_root`: 45 subjects (18 nodes, 26 edges, 1 dimension), 0 findings. |
 | req-teleport-vocabulary-2 | Rejections Recorded | Implemented | Every candidate the survey considered and did not model is in the table above with its reason. | |
-| req-teleport-vocabulary-3 | No Free-Form Record | Implemented | No type declares `configuration` (migration `0003_drop_unused_configuration` removed it), and a `create_node` write carrying it is refused. | `tests/test_teleport_models.py` |
+| req-teleport-vocabulary-3 | No Free-Form Record | Implemented | No type declares `configuration` (the pre-reset migration `0003_drop_unused_configuration` removed it, and `0001_baseline` never had it), and a `create_node` write carrying it is refused. | `tests/test_teleport_models.py` |
 
 ---
 
@@ -340,13 +340,13 @@ A Teleport user is one system's account; the person behind it is `identity_core_
 
 #### Implementation
 
-`TeleportUser.OUTBOUND_EDGES` carries `{"nodes": [{"type": "identity_core__human"}], "edges": [{"type": "HELD_BY_HUMAN__identity_core"}]}`, which makes `identity_core` a declared vocabulary dependency (`depends_on`, floor `min_version = "0.1.3"`, the first identity_core release carrying the human; the `ci` record installs it at that tag's full commit). No edge file changes: the teleport edges still name teleport types only. Bots are machine identities and declare no person link. The edge is drawn by whoever knows the match (an operator's seed, an HR feed, a collector matching an immutable id) and records how in `matched_on`; nothing joins on the username or a trait. A user with no such edge is unmatched, and one with two is a shared account; both are access-review findings the graph shows rather than refuses.
+`TeleportUser.OUTBOUND_EDGES` carries `{"nodes": [{"type": "identity_core__human"}], "edges": [{"type": "HELD_BY_HUMAN__identity_core"}]}`, which makes `identity_core` a declared vocabulary dependency (`depends_on`, floor `min_version = "0.2.0"`, identity_core's first release on the tap 0.6.0 reset; 0.1.3 first carried the human, but every 0.1.x release ships a pre-reset migration chain that tap 0.6 refuses; the `ci` record installs it at that tag's full commit). No edge file changes: the teleport edges still name teleport types only. Bots are machine identities and declare no person link. The edge is drawn by whoever knows the match (an operator's seed, an HR feed, a collector matching an immutable id) and records how in `matched_on`; nothing joins on the username or a trait. A user with no such edge is unmatched, and one with two is a shared account; both are access-review findings the graph shows rather than refuses.
 
 #### Acceptance Criteria
 
 | ACID | Title | Status | Description | Notes |
 | --- | --- | :---: | --- | --- |
-| req-teleport-person-link-1 | Declared | Implemented | `TeleportUser` declares `HELD_BY_HUMAN__identity_core` to `identity_core__human`, `TeleportBot` does not, and `identity_core` is in `depends_on` with `min_version = "0.1.3"`. | `tests/test_teleport_person.py` |
+| req-teleport-person-link-1 | Declared | Implemented | `TeleportUser` declares `HELD_BY_HUMAN__identity_core` to `identity_core__human`, `TeleportBot` does not, and `identity_core` is in `depends_on` with `min_version = "0.2.0"`. | `tests/test_teleport_person.py` |
 | req-teleport-person-link-2 | Written Through The Service Layer | Implemented | A Teleport user writes `HELD_BY_HUMAN__identity_core` to a human with `matched_on`; an unknown property is refused. | same |
 | req-teleport-person-link-3 | Shared Account Recorded | Implemented | One Teleport user may be held by two humans; both edges stand. | same |
 
@@ -393,7 +393,7 @@ The graph panel pre-bakes twelve scene searches: the chosen cluster (every clust
 | req-teleport-page-3 | Scene Searches Named | Implemented | Every edge type the layout draws is shipped by this plugin and fetched by a search that names it. | same |
 | req-teleport-page-4 | Searches Run | Implemented | Every scene search executes against a seeded design and returns the expected shape. | same |
 | req-teleport-page-6 | Scoped By Cluster Name | Implemented | Every scene search takes `cluster` (nullable, default `null`, tested by `$cluster IS NULL`); with two clusters and an edge of every drawn type crossing between them, each search returns only the named cluster's records, in both directions; `?cluster=a` does not match a cluster named `aba`; absent, every cluster is returned and an edge search still keeps both ends in one cluster. | `tests/test_teleport_page.py` |
-| req-teleport-page-5 | Renders Live | Proposed | The page renders in a booted stack with the graph drawn and every section filled. | NOT OBSERVED: needs a boot with this plugin's migrations; the layout module itself was executed in headless Chromium against a synthetic scene (see the PR). |
+| req-teleport-page-5 | Renders Live | Proposed | The page renders in a booted stack with the graph drawn and every section filled. | NOT OBSERVED: the tap 0.6.4 cut-over booted `0001_baseline` in a fresh stack and imported the bundle (1 batch, 24 nodes, 24 edges), but the page was not rendered in a browser; the layout module itself was executed in headless Chromium against a synthetic scene (see the PR). |
 
 ---
 
@@ -460,7 +460,7 @@ Status: `Implemented`
 
 #### Implementation
 
-`boot/ci.boot.json` installs its `depends_on` closure (`identity_core`, pinned at the full commit of its `v0.1.3` tag, the `depends_on` floor) and teleport, credential-free and offline after installation, and seeds teleport's own bundle; the consumer flips self to editable. Tests: `test_teleport_manifest.py` (validate_plugin structure + strict), `test_teleport_cluster.py`, `test_teleport_models.py`, `test_teleport_edges.py`, `test_teleport_person.py`, `test_teleport_board.py`, `test_teleport_page.py`; `tests/_design.py` is the shared HA design fixture.
+`boot/ci.boot.json` installs its `depends_on` closure (`identity_core`, pinned at the full commit of its `v0.2.0` tag, the `depends_on` floor) and teleport, credential-free and offline after installation, and seeds teleport's own bundle; the consumer flips self to editable. Tests: `test_teleport_manifest.py` (validate_plugin structure + strict), `test_teleport_cluster.py`, `test_teleport_models.py`, `test_teleport_edges.py`, `test_teleport_person.py`, `test_teleport_board.py`, `test_teleport_page.py`; `tests/_design.py` is the shared HA design fixture.
 
 #### Acceptance Criteria
 
@@ -468,6 +468,26 @@ Status: `Implemented`
 | --- | --- | :---: | --- | --- |
 | req-teleport-record-1 | Record Declared | Implemented | The manifest declares the `ci` record with its sha256. | |
 | req-teleport-record-2 | Validates Strict | Implemented | `validate_plugin --strict` passes on the package. | |
+
+---
+
+### Schema and Floor
+----
+RID: `req-teleport-schema`
+
+Status: `Implemented`
+
+#### Implementation
+
+The schema is one migration, `migrations/0001_baseline.py`, generated by `makemigrations` from the models against tap v0.6.4; it depends on `("tap_grid", "0002_identity_lock")` and the auth user model. tap 0.6.0 restarted every migration chain at one `0001_baseline` (tap#1397, `specs/spec-tap-boot-v0.md` § Migration Reset To One Baseline) and its schema floor preflight refuses a plugin that carries migrations with no `0001_baseline` (`req-boot-schema-floor-6`), so the pre-reset chain (`0001_initial` through `0005_history_event_time`) was removed. That chain carried no data migration, raw SQL or extension (`0002_corpus_v1` is schema only: the corpus fields, not a corpus load), so nothing moves to a GRIFT bundle or boot step; an install on the old chain is reloaded, not migrated. The two GRIFT bundles state the record floors 0.6 reads, `spine_version` 2 and `batch` 2; the links from 1 that core deleted at the reset were both `_unchanged` on envelopes, so the restamp changes no record. The manifest floor is `requires_tap >= 0.6.4`, and the reusable-workflow pins in `.github/workflows/` sit on the v0.6.4 release commit with it. The plugin ships no collector, so the 0.6 run-configuration and 0.6.4 run-report contracts do not apply to it.
+
+#### Acceptance Criteria
+
+| ACID | Title | Status | Description | Notes |
+| --- | --- | :---: | --- | --- |
+| req-teleport-schema-1 | One Baseline | Implemented | `migrations/` holds only `0001_baseline.py`, and `makemigrations teleport --check` detects no change against the models. | plugin-ci runs `makemigrations --check` on the v0.6.4 harness. |
+| req-teleport-schema-2 | Floor Declared | Implemented | `requires_tap = ">=0.6.4"`, and `validate_plugin` finds it satisfied. | `tests/test_teleport_manifest.py` |
+| req-teleport-schema-3 | Bundles On The Floor | Implemented | Both GRIFT bundles state `spine_version` 2 and `batch` 2 and import on tap 0.6.4. | `tests/test_teleport_page.py` imports the page bundle; the dimension bundle imports at boot (the plugin-ci boot and the cut-over stack). |
 
 ---
 
