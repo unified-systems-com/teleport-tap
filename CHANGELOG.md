@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0](https://github.com/unified-systems-com/teleport-tap/compare/v0.1.5...v0.2.0) (2026-12-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* requires tap 0.6.4 and identity_core 0.2.0. The pre-0.6 migration chain is replaced by 0001_baseline, so a database migrated on the old chain must be reloaded.
+* move onto tap v0.6.4: floor, workflow pins, identity_core v0.2.0
+
+### Features
+
+* move onto tap v0.6.4: floor, workflow pins, identity_core v0.2.0 ([b33eb25](https://github.com/unified-systems-com/teleport-tap/commit/b33eb25d2594df89f2b4e4b197926dd2a8aaf9f3))
+* reset the schema to one 0001_baseline generated against tap v0.6.4 ([0159e42](https://github.com/unified-systems-com/teleport-tap/commit/0159e4259551e964bc66ecf42100c35c82f7775d))
+
 ## [0.1.5](https://github.com/unified-systems-com/teleport-tap/compare/v0.1.4...v0.1.5) (2026-11-25)
 
 
