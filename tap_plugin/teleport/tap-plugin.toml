@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.2.0" # x-release-please-version
+plugin_version = "0.2.1" # x-release-please-version
 requires_tap = ">=0.7.1"  # the boot-record identity block (tap#1759) and the fleet floor (tap#1760); v0.7.1 is the release this plugin CI-tests and pins its workflows to. 0001_baseline was generated from the models against tap v0.6.4 and depends on its tap_grid chain, which v0.7.1 still carries (0.6.0 reset every migration chain to one baseline and its schema floor preflight refuses a pre-reset chain)
 slug = "teleport"
 name = "TAP Teleport"
@@ -74,4 +74,4 @@ page = "grift/page.grift.json"
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure (identity_core, pinned at a git commit) + self; network only to install those pinned sources, credential-free. The consumer flips self to editable."
-sha256 = "e6c13d634ec1c4da76afc00e8e596babb441ea1b8c875ddeb16b8fb97a80f895"
+sha256 = "07525397817e54eb6d2e98fc75932477d1b070ad0be65c55831c764aaada2e3d"

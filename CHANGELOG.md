@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1](https://github.com/unified-systems-com/teleport-tap/compare/v0.2.0...v0.2.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* raise the tap floor to v0.7.1 and identity_core to v0.2.1 (tap[#1760](https://github.com/unified-systems-com/teleport-tap/issues/1760)) ([64508fd](https://github.com/unified-systems-com/teleport-tap/commit/64508fda12fde5851c6c4f664fcf4b222d70417a))
+* raise the tap floor to v0.7.1 and identity_core to v0.2.1 (tap[#1760](https://github.com/unified-systems-com/teleport-tap/issues/1760)) ([8751a0b](https://github.com/unified-systems-com/teleport-tap/commit/8751a0b0e0aa5d045012c9339bc8c3ef68da053f))
+
 ## [0.2.0](https://github.com/unified-systems-com/teleport-tap/compare/v0.1.5...v0.2.0) (2026-12-02)
 
 
