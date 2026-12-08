@@ -74,4 +74,4 @@ page = "grift/page.grift.json"
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure (identity_core, pinned at a git commit) + self; network only to install those pinned sources, credential-free. The consumer flips self to editable."
-sha256 = "e6c13d634ec1c4da76afc00e8e596babb441ea1b8c875ddeb16b8fb97a80f895"
+sha256 = "07525397817e54eb6d2e98fc75932477d1b070ad0be65c55831c764aaada2e3d"
