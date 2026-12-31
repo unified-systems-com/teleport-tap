@@ -1,6 +1,6 @@
 manifest_version = "0"
 plugin_version = "0.2.1" # x-release-please-version
-requires_tap = ">=0.7.1"  # the boot-record identity block (tap#1759) and the fleet floor (tap#1760); v0.7.1 is the release this plugin CI-tests and pins its workflows to. 0001_baseline was generated from the models against tap v0.6.4 and depends on its tap_grid chain, which v0.7.1 still carries (0.6.0 reset every migration chain to one baseline and its schema floor preflight refuses a pre-reset chain)
+requires_tap = ">=0.10.0-rc.1"  # tap 0.10 is a breaking release: it boots fresh grids only, and it requires install.offline in boot records and at_most_one_live_per_source on edge types (unified-systems-com/tap#1760)
 slug = "teleport"
 name = "TAP Teleport"
 description = "Teleport infrastructure access as grid vocabulary: a cluster's HA deployment, certificate authorities, roles, identities, join paths, access governance and protected resources, with a reusable /teleport operator page."
@@ -10,7 +10,7 @@ description = "Teleport infrastructure access as grid vocabulary: a cluster's HA
 # dependency is a node declaration: teleport_user declares identity_core's HELD_BY_HUMAN to its
 # neutral human (req-teleport-person-link). Vocabulary only: no Python import; install + migrate order.
 depends_on = [
-    { slug = "identity_core", min_version = "0.2.1", note = "Vocabulary dependency (0.2.1 is identity_core's release on the tap v0.7.1 fleet floor, tap#1760; 0.2.0 was its first release on the 0.6.0 reset, and earlier ones carry a pre-reset chain that tap 0.6 refuses): teleport__teleport_user declares HELD_BY_HUMAN__identity_core to identity_core__human, the one person every system's account resolves to." },
+    { slug = "identity_core", min_version = "0.3.0", note = "Vocabulary dependency (0.3.0 is identity_core's release on tap 0.10): teleport__teleport_user declares HELD_BY_HUMAN__identity_core to identity_core__human, the one person every system's account resolves to." },
 ]
 
 # Pure Python, no crypto (spec-fips.md, req-tap-plugin-manifest-v0-fips).
@@ -74,4 +74,4 @@ page = "grift/page.grift.json"
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure (identity_core, pinned at a git commit) + self; network only to install those pinned sources, credential-free. The consumer flips self to editable."
-sha256 = "07525397817e54eb6d2e98fc75932477d1b070ad0be65c55831c764aaada2e3d"
+sha256 = "c56e82641cda83a3a0e25b146bbad715ff245ae9decf321bed360dda2621b909"
