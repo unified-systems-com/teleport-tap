@@ -1,5 +1,5 @@
 manifest_version = "0"
-plugin_version = "0.3.0" # x-release-please-version
+plugin_version = "0.3.1" # x-release-please-version
 requires_tap = ">=0.10.0"  # tap 0.10 is a breaking release: it boots fresh grids only, and it requires install.offline in boot records and at_most_one_live_per_source on edge types (unified-systems-com/tap#1760)
 slug = "teleport"
 name = "TAP Teleport"
@@ -74,4 +74,4 @@ page = "grift/page.grift.json"
 [[boot.records]]
 name = "ci"
 description = "RESERVED NAME (req-boot-bootstrap-ci-record): the stack this plugin's own tests run in — depends_on closure (identity_core, pinned at a git commit) + self; network only to install those pinned sources, credential-free. The consumer flips self to editable."
-sha256 = "ca7f1631ed643e96b47fae5ad7697c5580cd71e0a46ef78102cfd1c27a169747"
+sha256 = "2338561176a946b63e688fa7b448d8dbfe1d3e42f34a30cfa06530d78e85ea64"

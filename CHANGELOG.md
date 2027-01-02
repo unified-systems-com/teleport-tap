@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/unified-systems-com/teleport-tap/compare/v0.3.0...v0.3.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* require tap 0.10.0 ([4bc6f7d](https://github.com/unified-systems-com/teleport-tap/commit/4bc6f7dfc09aeb4e3cf3b301b1f56de980f3d06b))
+* require tap 0.10.0 ([b805691](https://github.com/unified-systems-com/teleport-tap/commit/b8056910404ba49610d9e72359cfdeb287c3aed4))
+
 ## [0.3.0](https://github.com/unified-systems-com/teleport-tap/compare/v0.2.1...v0.3.0) (2026-12-31)
 
 
