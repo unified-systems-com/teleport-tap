@@ -21,10 +21,10 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    # Pinned to unified-systems-com/tap v0.10.0-rc.1 (2ec96262), the first 0.10 candidate and the manifest
-    # floor; the pin moves to the v0.10.0 commit when 0.10.0 is final. The plugin's 0001_baseline
+    # Pinned to unified-systems-com/tap v0.10.0 (b1599052) and the manifest
+    # floor. The plugin's 0001_baseline
     # was generated from its models against v0.6.4, and plugin-ci's harness runs `makemigrations --check`
     # over them. Renovate does not track this pin: move it with the floor.
-    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@2ec962621b5826807c46a040c4c0dda9374ae2cc # v0.10.0-rc.1
+    uses: unified-systems-com/tap/.github/workflows/plugin-ci.yml@b15990524e3b4fd4191ae5fe238a7c6e19e884dd # v0.10.0
     with:
       plugin_slug: teleport
